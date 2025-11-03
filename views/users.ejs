@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Management | All Users</title>
+  <link rel="stylesheet" href="/users.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <script src="https://kit.fontawesome.com/a2d04fdd3b.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+
+  <div class="wrapper">
+    <!-- Header -->
+    <header>
+      <nav class="navbar">
+        <div class="logo">
+          <a href="http://localhost:3000">User<span>Manager</span></a>
+        </div>
+
+        <form class="search-form" action="/search" method="post">
+          <input type="text" placeholder="Search by username..." name="username" required />
+          <button type="submit"><i class="fas fa-search search_icon"></i></button>
+        </form>
+      </nav>
+    </header>
+
+    <!-- Page Heading -->
+    <section class="header-section">
+      <div>
+        <a href="/"> <button class="Gohome-btn"><i class="fas fa-home"></i> Go Home</button></a>
+       
+      </div>
+      <h1>All Registered Users</h1>
+      <p class="subtitle">Manage, edit, or remove users from the system effortlessly.</p>
+      <hr />
+    </section>
+
+    <!-- Users Table -->
+    <section class="users-container">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <% for (user of users) { %>
+            <tr>
+              <td>
+                <%= user.id %>
+              </td>
+              <td>@<%= user.username %>
+              </td>
+              <td>
+                <%= user.email %>
+              </td>
+              <td class="form-td">
+                <form method="GET" action="/user/<%= user.id %>/edit">
+                  <button class="edit-btn"><i class="fas fa-edit"></i> Edit</button>
+                </form>
+                <form method="GET" action="/user/<%= user.id %>/delete">
+                  <button class="delete-btn"><i class="fas fa-trash-alt"></i> Delete</button>
+                </form>
+              </td>
+            </tr>
+            <% } %>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</body>
+
+</html>

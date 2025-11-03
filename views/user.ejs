@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Details</title>
+    <link rel="stylesheet" href="/users.css">
+</head>
+
+<body>
+    <div class="wrapper">
+        <h1>Username : <%= user.username %></h1>
+        <hr>
+        <div class="users-container">
+
+            <table>
+                <tr>
+                    <th>Id</th>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Button</th>
+                </tr>
+                <tr>
+                    <td>
+                        <%= user. id %>
+                    </td>
+                    <td>@<%= user.username %>
+                    </td>
+                    <td>
+                        <%= user.email %>
+                    </td>
+                    <td class="form-td">
+                        <form method="GET" action="/user/<%= user.id %>/edit">
+                            <button>Edit Username</button>
+                        </form>
+
+                        <form method="get" action="/user/<%= user.id %>/delete">
+                            <button>Delete User</button>
+                        </form>
+                    </td>
+                </tr>
+
+            </table>
+
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Management | Home</title>
+  <link rel="stylesheet" href="/home.css" />
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="background">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <div class="wrapper">
+    <!-- Left Section (Image) -->
+    <div class="image-section">
+      <img src="/images/home.jpg" alt="Team working together" />
+    </div>
+
+    <!-- Right Section (Content) -->
+    <div class="info-container">
+      <h1>Welcome to the User Management Portal</h1>
+      <p class="subtitle">
+        Manage your users effortlessly — add new members, explore profiles, and keep everything organized in one place.
+      </p>
+
+      <div class="stats">
+        <h2>Total Registered Users:</h2>
+        <span class="count"><%= userCounts %></span>
+      </div>
+
+      <div class="actions">
+        <form method="get" action="/user/add">
+          <button class="primary-btn">Join Us Today</button>
+        </form>
+        <a href="http://localhost:3000/users" class="secondary-btn">View All Users</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

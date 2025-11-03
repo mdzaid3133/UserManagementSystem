@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add User | User Management</title>
+  <link rel="stylesheet" href="/add.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="wrapper">
+
+    <!-- Left Image Panel -->
+    <div class="left-panel">
+      <img src="/images/add.jpg" alt="Add User Illustration">
+      <div class="overlay-text">
+        <h1>Create New User</h1>
+        <p>Join the community and manage your data effortlessly.</p>
+      </div>
+    </div>
+
+    <!-- Right Form Panel -->
+    <div class="right-panel">
+      <div class="form-container">
+        <h2>Add User</h2>
+        <p class="subtitle">Fill out the form to register a new user account.</p>
+
+        <form method="post" action="/user">
+          <div class="input-group">
+            <input type="text" placeholder="Enter your username" name="username" required>
+          </div>
+          <div class="input-group">
+            <input type="password" placeholder="Enter your password" name="password" required>
+          </div>
+          <div class="input-group">
+            <input type="email" placeholder="Enter your email" name="useremail" required>
+          </div>
+
+          <button class="add-btn">Add User</button>
+        </form>
+
+        <a href="http://localhost:3000/users" class="back-link">← Back to Users</a>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>

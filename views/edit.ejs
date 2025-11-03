@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit User | User Management</title>
+  <link rel="stylesheet" href="/edit.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="wrapper">
+
+    <!-- Left side (image) -->
+    <div class="left-panel">
+      <img src="/images/edit.jpg" alt="Edit User Illustration">
+      <div class="overlay-text">
+        <h1>Edit User</h1>
+        <p>Keep your profile up to date and secure.</p>
+      </div>
+    </div>
+
+    <!-- Right side (form) -->
+    <div class="right-panel">
+      <div class="form-container">
+        <h2>Edit Your Username</h2>
+        <p class="user-email">Account: <%= user.email %></p>
+
+        <form method="post" action="/user/<%= user.id %>?_method=PATCH">
+          <div class="input-group">
+            <input type="password" placeholder="Enter your password" name="password" required>
+          </div>
+          <div class="input-group">
+            <input type="text" placeholder="<%= user.username %>" name="username" required>
+          </div>
+          <button class="submit-btn">Save Changes</button>
+        </form>
+
+        <a href="http://localhost:3000/users" class="back-link">← Back to Users</a>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>
